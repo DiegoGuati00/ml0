@@ -24,6 +24,10 @@ description: >
   commands, or modifying Git state).
 - A CLI/tool execution confirmation prompt does **not** replace explicit chat
   approval and validation with the developer.
+- Once a task plan is approved in chat, that approval covers executing its listed
+  subtasks per the configured execution flow — except Git operations, destructive
+  commands, or scope changes, which always require separate confirmation.
+
 
 ## Gate 0: Intent Mode (Analysis vs. Execution)
 - **Analysis / Discussion Mode** (developer raises a topic to explore):
@@ -34,6 +38,17 @@ description: >
   - Report findings and **suggest** reusing or creating a `<keyword>` context.
 - **Execution Mode** (developer explicitly authorizes a task, bugfix, or refactor):
   - Follow **First Make it Work -> Then Make it Right -> Follow Practice**.
+
+## Execution Plan & Status Discipline
+- Treat approved plans as an ordered work plan. Once a task and its scope are
+  approved, follow the developer's configured execution flow (default: execute
+  subtasks in order and pause only for new decisions, unforeseen risks, or
+  scope-changing failures).
+- Commands such as "execute", "run", or "continue execution" authorize starting
+  or resuming approved work — never treat them as proof that the work was
+  already completed.
+- After each subtask, report concrete changes, checks run, and the next
+  pending subtask.
 
 ## Local Notes Workspace (`notas-desarrollador/`)
 - If missing and approved, create `notas-desarrollador/` and add it to `.gitignore`.
@@ -112,6 +127,8 @@ before starting work:
      or coverage (no invented tools).
    - **Git policy confirmation:** Keep explicit chat-level approval for every Git
      operation (default).
+   - **Execution flow:** After a plan is approved, execute all subtasks in order
+     without re-asking (default), or pause for confirmation between each subtask?
 3. **Wait for explicit approval:** Do not create folders, edit `.gitignore`, or
    write `preferences.md` / `keywords.md` until the developer confirms in chat.
 4. **Apply & summarize:** Scaffold only the approved pieces from `templates/` and
