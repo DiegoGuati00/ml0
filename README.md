@@ -10,6 +10,7 @@ ml0/
 ├── SKILL.md
 ├── README.md
 └── PHILOSOPHY.md
+```
 
 ## Quick Start (Agent-Assisted Install)
 
@@ -22,3 +23,8 @@ The easiest way to install **ML0** is to let your coding agent do it for you:
 
 ### Manual Install (Optional)
 If you prefer to install it manually, copy or symlink the `ml0/` folder into your agent's skills directory and run `/ml0 setup` inside your project.
+
+## Inspiration & Attribution
+
+**ML0** builds on the core sequence (*First Make it Work → Then Make it Right → Follow Practice*) and reduced engineering principles popularized by **ub-mode**, extending them into a full two-lane workflow with read-only analysis, explicit chat-level authorization for actions and Git, local agent preferences (`notas-desarrollador/`), SOLID operation architecture, and A→B→C `.spec/` documentation.
+
